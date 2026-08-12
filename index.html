@@ -1,0 +1,155 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="רשימת האריזה של לוטם ועתי לברנינג מן 2026">
+<title>רשימת האריזה · ארה״ב 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ APP BAR ============ -->
+<header class="appbar" id="appbar" data-accent="pink">
+  <div class="shell">
+
+    <div class="appbar__top">
+      <span class="brand">אורזים<span class="brand__dot"></span></span>
+
+      <!-- The short number is what you see; the full sentence is what a screen
+           reader announces, and aria-live makes it announce on every change. -->
+      <span class="tally num" id="tallyText" aria-hidden="true">0/0</span>
+      <span class="visually-hidden" id="tallyFull" aria-live="polite" role="status"></span>
+
+      <button type="button" class="iconbtn" id="themeToggle" aria-label="מעבר למצב כהה"></button>
+      <button type="button" class="iconbtn" id="editToggle" aria-pressed="false" aria-label="מצב עריכה" title="מצב עריכה">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4z"/></svg>
+      </button>
+    </div>
+
+    <div class="boards" id="boards" role="tablist" aria-label="בחירת רשימה">
+      <button type="button" class="board-tab" data-person="L" role="tab" aria-selected="true" aria-controls="board-L" id="tab-L">
+        <span class="board-tab__name">לוטם</span>
+        <span class="board-tab__count" data-count="L">0 / 0</span>
+      </button>
+      <button type="button" class="board-tab" data-person="A" role="tab" aria-selected="false" tabindex="-1" aria-controls="board-A" id="tab-A">
+        <span class="board-tab__name">עתי</span>
+        <span class="board-tab__count" data-count="A">0 / 0</span>
+      </button>
+      <button type="button" class="board-tab" data-person="S" role="tab" aria-selected="false" tabindex="-1" aria-controls="board-S" id="tab-S">
+        <span class="board-tab__name">ביחד</span>
+        <span class="board-tab__count" data-count="S">0 / 0</span>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="wire" role="presentation"><span class="wire__fill" id="wireFill"><i class="wire__grad"></i></span></div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main class="shell shell--main" data-accent="pink">
+
+  <section class="hero">
+    <h1 class="hero__title">אורזים אל<br><span class="hero__glow">האבק והניאון</span></h1>
+    <p class="countdown" id="countdown"></p>
+  </section>
+
+  <div class="banner" id="incoming" hidden></div>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input type="search" class="search__input" id="searchInput" placeholder="חיפוש ברשימה" aria-label="חיפוש ברשימה" autocomplete="off">
+      <button type="button" class="search__clear" id="searchClear" aria-label="ניקוי החיפוש">×</button>
+    </div>
+    <div class="filter" role="group" aria-label="סינון">
+      <button type="button" class="filter__btn" data-filter="all" aria-pressed="true">הכל</button>
+      <button type="button" class="filter__btn" data-filter="left" aria-pressed="false">מה שנשאר</button>
+    </div>
+  </div>
+
+  <p class="crosshint" id="crossHint" hidden></p>
+
+  <div class="board is-active" id="board-L" role="tabpanel" aria-labelledby="tab-L"></div>
+  <div class="board" id="board-A" role="tabpanel" aria-labelledby="tab-A"></div>
+  <div class="board" id="board-S" role="tabpanel" aria-labelledby="tab-S"></div>
+
+  <footer class="foot">
+    <div class="foot__actions">
+      <button type="button" class="btn btn--accent" id="shareBtn" data-icon="share" data-idle="שיתוף עם עתי">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V3.5M8 7.5l4-4 4 4"/><path d="M5 13.5v6h14v-6"/></svg>
+        שיתוף עם עתי
+      </button>
+      <button type="button" class="btn" id="printBtn">הדפסה</button>
+      <button type="button" class="btn btn--danger" id="resetBtn" data-idle="איפוס סימונים" data-confirm="בטוח?">איפוס סימונים</button>
+      <button type="button" class="btn btn--danger edit-only" id="restoreBtn" data-idle="שחזור הרשימה המקורית" data-confirm="בטוח?">שחזור הרשימה המקורית</button>
+    </div>
+    <span class="foot__note" id="saveNote">נשמר אוטומטית במכשיר הזה</span>
+  </footer>
+
+</main>
+
+<!-- ============ SHARE SHEET ============ -->
+<dialog class="sheet" id="shareDialog" aria-labelledby="shareTitle">
+  <div class="sheet__card">
+    <h2 class="sheet__title" id="shareTitle">שיתוף הרשימה</h2>
+    <p class="sheet__text">
+      הקישור נושא רק את מה ששינית ברשימה, לכן הוא קצר. מי שיפתח אותו יקבל הצעה למזג את השינויים
+      אל הרשימה שלו, בלי לדרוס את הסימונים שהוא כבר סימן.
+    </p>
+
+    <div class="linkbox">
+      <span class="linkbox__url" id="shareUrl"></span>
+    </div>
+
+    <label class="banner__check" style="margin:14px 0 0">
+      <input type="checkbox" id="shareChecks">
+      לכלול גם את הסימונים שלי
+    </label>
+
+    <p class="sheet__text" id="shareWarn" hidden style="color:var(--danger);margin-top:10px"></p>
+
+    <div class="sheet__actions">
+      <button type="button" class="btn btn--primary" id="shareCopy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9z"/><path d="M15 5.5H4.5v11"/></svg>
+        העתקת הקישור
+      </button>
+      <button type="button" class="btn btn--accent" id="shareNative" hidden>שיתוף…</button>
+      <button type="button" class="btn btn--ghost" id="shareClose">סגירה</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ FIRST RUN ============ -->
+<dialog class="sheet" id="welcomeDialog" aria-labelledby="welcomeTitle">
+  <div class="sheet__card">
+    <h2 class="sheet__title" id="welcomeTitle">מי אורז כאן?</h2>
+    <p class="sheet__text">רק כדי לפתוח על הרשימה הנכונה. אפשר תמיד לעבור בין השלוש.</p>
+    <div class="who">
+      <button type="button" class="who__btn" data-person="L">
+        <span class="who__name">לוטם</span>
+        <span class="who__hint">המכשיר שלי</span>
+      </button>
+      <button type="button" class="who__btn" data-person="A">
+        <span class="who__name">עתי</span>
+        <span class="who__hint">המכשיר שלי</span>
+      </button>
+    </div>
+    <div class="sheet__actions">
+      <button type="button" class="btn btn--ghost" id="whoSkip">לדלג</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" aria-live="polite"><span class="toast__msg"></span></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
