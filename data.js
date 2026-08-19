@@ -30,7 +30,7 @@ window.BM_DATA = {
   boards: {
     L: ['tro', 'big', 'pbm'],
     A: ['tro', 'big', 'pbm'],
-    S: ['rem', 'gear', 'camp', 'wal', 'amz']
+    S: ['rem', 'gear', 'camp', 'wal', 'amz', 'joey']
   },
 
   sections: {
@@ -306,6 +306,16 @@ window.BM_DATA = {
           { t: 'EL wire איכותי - אם לא השגתם בארץ' },
           { t: 'מאוורר USB קטן לאוהל' }
         ]
+      }]
+    },
+
+    joey: {
+      icon: '📮',
+      title: 'לשלוח לג׳ואי',
+      sub: 'רשימה פתוחה - מוסיפים פריטים מכאן',
+      groups: [{
+        title: null,
+        items: []
       }]
     }
   }
